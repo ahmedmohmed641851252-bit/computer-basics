@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خطوة رقمية: أساسيات الحاسب الآلي</title>
+<meta name="claude:search" content="برنامج تعليمي تفاعلي بالعربية لتعلم أساسيات الحاسب الآلي للمبتدئين. يقرأ المتعلم الدروس، ويصنف وحدات الإدخال والإخراج، ويتابع المهام العملية، ويحل اختبارًا قصيرًا.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef4f7;--card:#fff;--ink:#12303f;--main:#0b6e8a;--on:#fff;--key:#ffc83d;--line:#c5d8e0;--ok:#197a48;--no:#b3362b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1d26;--card:#172c38;--ink:#e6f1f5;--main:#5cc4e0;--on:#08202a;--line:#2e4a59;--ok:#6fd39c;--no:#ff9a8f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1d26;--card:#172c38;--ink:#e6f1f5;--main:#5cc4e0;--on:#08202a;--line:#2e4a59;--ok:#6fd39c;--no:#ff9a8f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,Tahoma,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1{font-size:1.9rem;line-height:1.4}h2{font-size:1.35rem}
+nav{display:flex;gap:6px}
+nav a{flex:1;text-align:center;color:var(--ink);text-decoration:none;font-size:.85rem;border-bottom:6px solid var(--line);padding:8px 0}
+nav a[aria-current]{border-color:var(--key);font-weight:800}
+.box,label{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 16px;margin:4px 0 4px 6px;box-shadow:0 3px 0 var(--line);text-decoration:none;display:inline-block}
+.go{background:var(--main);color:var(--on);border-color:var(--main)}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}
+.big{font-size:3.5rem;text-align:center}
+progress{width:100%;accent-color:var(--main)}
+</style>
+</head>
+<body>
+<main><nav id="nav"></nav><div id="view"></div></main>
+<script>
+const pages={home:'الرئيسية',parts:'المكونات',skills:'المهارات',tasks:'التطبيق',quiz:'الاختبار'};
+const box=(t,d)=>`<div class="box"><b>${t}</b><br>${d}</div>`;
+const next=(id,t)=>`<p><a class="btn go" href="#${id}">${t}</a></p>`;
+const items=[['⌨️','لوحة المفاتيح',0],['🖥️','الشاشة',1],['🖱️','الفأرة',0],['🖨️','الطابعة',1],['🎤','الميكروفون',0],['🔊','السماعات',1]];
+const qs=[
+['أي مما يلي من المكونات المادية (Hardware)؟',['الفأرة','المتصفح','نظام Windows'],0],
+['ما وظيفة نظام التشغيل؟',['طباعة الأوراق','تشغيل الجهاز وإدارة مكوناته','تكبير الشاشة'],1],
+['ما اختصار النسخ؟',['Ctrl + V','Ctrl + Z','Ctrl + C'],2],
+['أين تجد الملف بعد حذفه بالطريقة العادية؟',['سلة المحذوفات','قائمة الطابعة','المتصفح'],0],
+['وصلك رابط مشبوه، ماذا تفعل؟',['أفتحه بسرعة','لا أفتحه وأخبر شخصًا أثق به','أرسله لأصدقائي'],1]];
+const tasks=['صنّف 6 أجزاء إلى وحدات إدخال وإخراج (في صفحة المكونات).','أنشئ مجلدًا على سطح المكتب باسم «أعمالي».','أنشئ داخله ملفًا نصيًا، واكتب اسمك وتاريخ اليوم، ثم احفظه.','انسخ الملف إلى مجلد فرعي، ثم احذف الملف القديم واسترجعه من سلة المحذوفات.','اشرح الفرق بين Hardware و Software.'];
+let done=[];try{done=JSON.parse(localStorage.getItem('sd'))||[]}catch(e){}
+let gi,gs,qi,qsc;
+const view=document.getElementById('view');
+function game(msg=''){
+const g=document.getElementById('game');
+if(gi>=items.length){g.innerHTML=`<p class="ok">نتيجتك ${gs} من ${items.length}</p><button onclick="gi=gs=0;game()">العب مرة أخرى</button>`;return}
+g.innerHTML=`<div class="big">${items[gi][0]}</div><p style="text-align:center"><b>${items[gi][1]}</b><br><button onclick="sort(0)">وحدة إدخال</button><button onclick="sort(1)">وحدة إخراج</button></p><p aria-live="polite">${msg}</p>`}
+function sort(a){const [,n,c]=items[gi];const r=a===c;gs+=r;gi++;game(`<span class="${r?'ok':'no'}">${r?'صحيح':'خطأ'}: ${n} وحدة ${c?'إخراج':'إدخال'}.</span>`)}
+function quiz(){
+const q=document.getElementById('q');
+if(qi>=qs.length){q.innerHTML=`<div class="box big">${qsc} / ${qs.length}</div><p>${qsc>=4?'أحسنت! أتقنت الأساسيات.':'راجع الدروس ثم حاول مرة أخرى.'}</p><button class="go" onclick="qi=qsc=0;quiz()">أعد الاختبار</button>`;return}
+const [t,o]=qs[qi];
+q.innerHTML=`<progress max="${qs.length}" value="${qi}"></progress><div class="box"><b>${t}</b></div>`+o.map((x,i)=>`<button onclick="answer(${i})">${x}</button>`).join('')+'<p id="fb" aria-live="polite"></p>'}
+function answer(i){const [,o,c]=qs[qi];const r=i===c;qsc+=r;
+document.querySelectorAll('#q button').forEach(b=>b.disabled=true);
+document.getElementById('fb').innerHTML=`<span class="${r?'ok':'no'}">${r?'إجابة صحيحة':'الإجابة الصحيحة: '+o[c]}</span><br><button class="go" onclick="qi++;quiz()">التالي</button>`}
+function tick(i,v){done[i]=v;try{localStorage.setItem('sd',JSON.stringify(done))}catch(e){}count()}
+function count(){const n=done.filter(Boolean).length;document.getElementById('count').innerHTML=`<progress max="5" value="${n}"></progress> أنجزت ${n} من 5`}
+function show(){
+let p=location.hash.slice(1);if(!pages[p])p='home';
+document.getElementById('nav').innerHTML=Object.entries(pages).map(([k,v])=>`<a href="#${k}" ${k===p?'aria-current="page"':''}>${v}</a>`).join('');
+const h={
+home:'<h1>خطوتك الأولى لفهم الحاسب الآلي والتعامل معه بثقة</h1><p>برنامج مبسط يأخذك من الصفر لتتعرف على أجزاء الحاسب، وكيفية تشغيله، وتنظيم ملفاتك، وحماية جهازك.</p>'+next('parts','ابدأ التعلم'),
+parts:'<h2>المفاهيم الأساسية</h2>'+box('الحاسب الآلي (Computer)','جهاز إلكتروني يستقبل البيانات ويعالجها ويخزنها، ثم يخرجها معلومات مفيدة.')+box('المكونات المادية (Hardware)','الأجزاء التي يمكن رؤيتها ولمسها، مثل الشاشة ولوحة المفاتيح والفأرة ووحدة النظام.')+box('المكونات البرمجية (Software)','البرامج التي تدير الجهاز وتساعدك على تنفيذ مهامك، مثل المتصفح وبرامج الكتابة.')+box('نظام التشغيل','البرنامج الأساسي الذي يشغل الجهاز ويدير مكوناته، مثل Windows.')+'<h2>إدخال أم إخراج؟</h2><div class="box" id="game"></div>'+next('skills','انتقل إلى المهارات'),
+skills:'<h2>المهارات العملية</h2>'+box('تشغيل الجهاز وإغلاقه','شغّل من زر الطاقة، وأغلق من قائمة ابدأ ثم «إيقاف التشغيل»، ولا تفصل الكهرباء مباشرة.')+box('سطح المكتب','تعرّف على الأيقونات وشريط المهام وقائمة ابدأ (Start).')+box('الملفات والمجلدات','انقر بزر الفأرة الأيمن لإنشاء مجلد أو إعادة تسميته أو نسخه أو قصه أو حذفه.')+box('اختصارات مهمة','<bdi dir="ltr">Ctrl + C</bdi> نسخ، <bdi dir="ltr">Ctrl + X</bdi> قص، <bdi dir="ltr">Ctrl + V</bdi> لصق.')+box('الإنترنت الآمن','لا تفتح الروابط المشبوهة، ولا تشارك كلمة المرور.')+next('tasks','طبّق ما تعلمت'),
+tasks:'<h2>مهام على جهازك</h2><p id="count"></p>'+tasks.map((t,i)=>`<label><input type="checkbox" ${done[i]?'checked':''} onchange="tick(${i},this.checked)"> ${t}</label>`).join('')+next('quiz','ابدأ الاختبار'),
+quiz:'<h2>اختبر نفسك</h2><div id="q"></div>'};
+view.innerHTML=h[p];
+if(p==='parts'){gi=gs=0;game()}
+if(p==='tasks')count();
+if(p==='quiz'){qi=qsc=0;quiz()}
+scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
