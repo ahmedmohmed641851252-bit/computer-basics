@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>خطوة رقمية: أساسيات الحاسب الآلي</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0b6e8a">
 <meta name="claude:search" content="برنامج تعليمي تفاعلي بالعربية لتعلم أساسيات الحاسب الآلي للمبتدئين. يقرأ المتعلم الدروس، ويصنف وحدات الإدخال والإخراج، ويتابع المهام العملية، ويحل اختبارًا قصيرًا.">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -73,5 +76,6 @@ if(p==='quiz'){qi=qsc=0;quiz()}
 scrollTo(0,0)}
 addEventListener('hashchange',show);show();
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>
